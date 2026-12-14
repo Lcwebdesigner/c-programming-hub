@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /c-compiler
 
 Sitemap: https://c-programming-hub-mu.vercel.app/sitemap.xml

@@ -79,7 +79,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     document.querySelectorAll(".copy-btn").forEach(function (button) {
         button.addEventListener("click", async function () {
-            var card = button.closest(".program-card");
+            var card = button.closest(".program-card") || button.closest(".qa-body");
             var codeEl = card && card.querySelector("pre code");
             if (!codeEl) return;
             var code = codeEl.innerText.trim();
@@ -174,6 +174,82 @@ document.addEventListener("DOMContentLoaded", function () {
             iframe.allowFullscreen = true;
             box.replaceChildren(iframe);
         });
+    });
+
+
+    // ---------------------------------------------------
+    // DROPDOWN MENUS (Topics / Practice)
+    // ---------------------------------------------------
+    var dropdowns = document.querySelectorAll(".nav-dropdown");
+    function closeDropdowns(except) {
+        dropdowns.forEach(function (d) {
+            if (d !== except) {
+                d.classList.remove("open");
+                var t = d.querySelector(".dropdown-toggle");
+                if (t) t.setAttribute("aria-expanded", "false");
+            }
+        });
+    }
+    dropdowns.forEach(function (d) {
+        var toggle = d.querySelector(".dropdown-toggle");
+        if (!toggle) return;
+        toggle.addEventListener("click", function () {
+            var open = !d.classList.contains("open");
+            closeDropdowns(d);
+            d.classList.toggle("open", open);
+            toggle.setAttribute("aria-expanded", String(open));
+        });
+    });
+    document.addEventListener("click", function (e) {
+        if (!e.target.closest(".nav-dropdown")) closeDropdowns(null);
+    });
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeDropdowns(null);
+    });
+
+    // ---------------------------------------------------
+    // SYNTAX HIGHLIGHTING FOR C CODE (no external library)
+    // ---------------------------------------------------
+    var C_KEYWORDS = "auto break case const continue default do else enum extern for goto if inline register restrict return sizeof static struct switch typedef union volatile while";
+    var C_TYPES = "int char float double long short unsigned signed void size_t FILE bool";
+    var kwSet = {}; C_KEYWORDS.split(" ").forEach(function (w) { kwSet[w] = "k"; });
+    C_TYPES.split(" ").forEach(function (w) { kwSet[w] = "t"; });
+    kwSet.NULL = "n"; kwSet.EOF = "n"; kwSet.true = "n"; kwSet.false = "n";
+
+    function escapeHtml(t) {
+        return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+    function highlightC(src) {
+        var re = /(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(^[ \t]*#[^\n]*)|(\b\d+(?:\.\d+)?(?:[fFlLuU]*)\b)|([A-Za-z_]\w*)(\s*\()?/gm;
+        var out = "", last = 0, m;
+        while ((m = re.exec(src)) !== null) {
+            out += escapeHtml(src.slice(last, m.index));
+            var tok = m[0], cls = "";
+            if (m[1]) cls = "c";
+            else if (m[2]) cls = "s";
+            else if (m[3]) cls = "p";
+            else if (m[4]) cls = "n";
+            else if (m[5]) {
+                if (kwSet[m[5]]) cls = kwSet[m[5]];
+                else if (m[6]) cls = "f";
+            }
+            if (cls) {
+                if (m[5] && m[6]) {
+                    out += '<span class="tok-' + cls + '">' + escapeHtml(m[5]) + "</span>" + escapeHtml(m[6]);
+                } else {
+                    out += '<span class="tok-' + cls + '">' + escapeHtml(tok) + "</span>";
+                }
+            } else {
+                out += escapeHtml(tok);
+            }
+            last = m.index + tok.length;
+        }
+        return out + escapeHtml(src.slice(last));
+    }
+    document.querySelectorAll("pre code").forEach(function (block) {
+        if (block.dataset.highlighted) return;
+        block.innerHTML = highlightC(block.textContent);
+        block.dataset.highlighted = "1";
     });
 
     // ---------------------------------------------------

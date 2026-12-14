@@ -3,69 +3,179 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Functions in C – Parameters, Return Values & Recursion</title>
+<title>Functions in C – Parameters, Return Values &amp; Recursion</title>
 <meta name="description" content="Learn functions in C, including declarations, parameters, return values, scope, call by value and recursion with examples.">
-<meta name="author" content="Luswa">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#111827">
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="author" content="Clinton Wafula Luswa">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a192f">
 <link rel="canonical" href="https://c-programming-hub-mu.vercel.app/c-programming-functions">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="C Programming Hub">
-<meta property="og:title" content="Functions in C – Parameters, Return Values & Recursion">
+<meta property="og:title" content="Functions in C – Parameters, Return Values &amp; Recursion">
 <meta property="og:description" content="Learn functions in C, including declarations, parameters, return values, scope, call by value and recursion with examples.">
 <meta property="og:url" content="https://c-programming-hub-mu.vercel.app/c-programming-functions">
-<meta property="og:image" content="https://c-programming-hub-mu.vercel.app/logo.png">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Functions in C – Parameters, Return Values & Recursion">
+<meta property="og:image" content="https://c-programming-hub-mu.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Functions in C – Parameters, Return Values &amp; Recursion">
 <meta name="twitter:description" content="Learn functions in C, including declarations, parameters, return values, scope, call by value and recursion with examples.">
-<meta name="twitter:image" content="https://c-programming-hub-mu.vercel.app/logo.png">
-<link rel="icon" href="/logo.png" type="image/png">
+<meta name="twitter:image" content="https://c-programming-hub-mu.vercel.app/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://c-programming-hub-mu.vercel.app/c-programming-functions#webpage","url":"https://c-programming-hub-mu.vercel.app/c-programming-functions","name":"Functions in C – Parameters, Return Values & Recursion | C Programming Hub","description":"Learn functions in C, including declarations, parameters, return values, scope, call by value and recursion with examples.","isPartOf":{"@id":"https://c-programming-hub-mu.vercel.app/#website"},"inLanguage":"en","breadcrumb":{"@id":"https://c-programming-hub-mu.vercel.app/c-programming-functions#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://c-programming-hub-mu.vercel.app/c-programming-functions#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://c-programming-hub-mu.vercel.app/"},{"@type":"ListItem","position":2,"name":"C Functions","item":"https://c-programming-hub-mu.vercel.app/c-programming-functions"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why do I need a function prototype?","acceptedAnswer":{"@type":"Answer","text":"It tells the compiler the function's name, return type and parameters before it is used, so it can check your calls."}},{"@type":"Question","name":"Can a function return more than one value?","acceptedAnswer":{"@type":"Answer","text":"Not directly. Return one value, or use pointers or a structure to send back several."}},{"@type":"Question","name":"What is the difference between a parameter and an argument?","acceptedAnswer":{"@type":"Answer","text":"A parameter is the variable in the function definition. An argument is the actual value you pass when calling it."}}]}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<nav class="navbar">
+<header class="navbar">
   <div class="nav-inner">
     <a class="brand" href="/" aria-label="C Programming Hub home">
-      <span class="brand-code">&lt;/&gt;</span>
-      <span class="logo"><img src="/logo.png" alt="C Programming Hub logo" width="48" height="48"><span>C Programming Hub</span></span>
+      <img src="/logo-96.png" alt="C Programming Hub logo" width="40" height="40">
+      <span class="brand-text"><strong>C Programming Hub</strong><small>Free C notes &amp; examples</small></span>
     </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">☰</button>
-    <div class="nav-links" id="navLinks">
-      <a href="/">Home</a><a href="/c-programming-tutorial">Tutorial</a>
-      <a href="/c-programming-basics">Basics</a><a href="/c-programming-control-structures">Control</a>
-      <a href="/c-programming-arrays">Arrays</a><a href="/c-programming-functions">Functions</a>
-      <a href="/c-programming-projects">Projects</a><a href="/c-programming-viva-questions">Viva</a>
-    </div>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/c-programming-tutorial">Tutorial</a>
+      <div class="nav-dropdown"><button class="dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">Topics</button><div class="dropdown-menu"><a href="/c-programming-basics">C Basics</a><a href="/c-programming-control-structures">Control Structures</a><a href="/c-programming-arrays">Arrays</a><a href="/c-programming-strings">Strings</a><a href="/c-programming-functions" aria-current="page">Functions</a><a href="/c-programming-pointers">Pointers</a><a href="/c-programming-structures">Structures &amp; Unions</a><a href="/c-file-handling">File Handling</a></div></div>
+      <div class="nav-dropdown"><button class="dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">Practice</button><div class="dropdown-menu"><a href="/c-programming-practical-questions">Practical Questions</a><a href="/c-programming-viva-questions">Viva Questions</a><a href="/c-compiler" target="_blank" rel="noopener">Online C Compiler</a></div></div>
+      <a href="/c-programming-projects">Projects</a>
+      <a href="/about">About</a>
+      <a class="nav-cta" href="/contact">Contact</a>
+    </nav>
   </div>
-</nav>
-<main id="main-content"><header class="hero"><div class="hero-content"><span class="eyebrow">C PROGRAMMING NOTES</span>
-<h1>C Functions</h1><p class="hero-subtitle">Break programs into reusable functions and understand parameters, return values and scope.</p>
-<div class="hero-actions"><a class="btn btn-primary" href="/">← C Programming Hub</a><a class="btn btn-secondary" href="/c-programming-practical-questions">Practice Questions</a></div></div></header>
-<section class="section container"><div class="section-heading"><div><span class="section-label">TOPIC ROADMAP</span><h2>What You Will Learn</h2></div></div><div class="course-grid"><article class="topic-card"><span class="topic-number">01</span><div><h3>Function Declaration</h3><p>Understand the concept, syntax, example and common mistakes. Then write your own version.</p></div></article><article class="topic-card"><span class="topic-number">02</span><div><h3>Function Definition</h3><p>Understand the concept, syntax, example and common mistakes. Then write your own version.</p></div></article><article class="topic-card"><span class="topic-number">03</span><div><h3>Arguments and Parameters</h3><p>Understand the concept, syntax, example and common mistakes. Then write your own version.</p></div></article><article class="topic-card"><span class="topic-number">04</span><div><h3>Return Values</h3><p>Understand the concept, syntax, example and common mistakes. Then write your own version.</p></div></article><article class="topic-card"><span class="topic-number">05</span><div><h3>Call by Value</h3><p>Understand the concept, syntax, example and common mistakes. Then write your own version.</p></div></article><article class="topic-card"><span class="topic-number">06</span><div><h3>Call by Address</h3><p>Understand the concept, syntax, example and common mistakes. Then write your own version.</p></div></article><article class="topic-card"><span class="topic-number">07</span><div><h3>Recursion</h3><p>Understand the concept, syntax, example and common mistakes. Then write your own version.</p></div></article><article class="topic-card"><span class="topic-number">08</span><div><h3>Local and Global Variables</h3><p>Understand the concept, syntax, example and common mistakes. Then write your own version.</p></div></article></div></section>
-<section class="section container"><div class="course-intro">
-<h2>Study Notes</h2>
-<p>Start with the definition and purpose of the concept. Learn the basic syntax, identify the role of each part of a program, then compile a small example and experiment with different inputs.</p>
-<h3>Good programming habits</h3>
-<ul><li>Use meaningful variable and function names.</li><li>Indent code consistently.</li><li>Compile frequently so errors are easier to locate.</li><li>Test normal, boundary and unexpected inputs.</li><li>Write comments where they explain intent rather than obvious syntax.</li></ul>
-<h3>Practice method</h3>
-<p>After reading this topic, close the notes and reproduce a small program from memory. Change one requirement, test the result and explain why the output changes.</p>
-</div></section>
-<section class="section container"><div class="section-heading"><div><span class="section-label">RELATED LEARNING</span><h2>Continue Learning</h2></div></div>
-<div class="course-grid"><a class="topic-card" href="/c-programming-tutorial"><div><h3>Complete C Programming Tutorial</h3><p>Follow the full learning path.</p></div></a>
-<a class="topic-card" href="/c-programming-practical-questions"><div><h3>Practical Questions</h3><p>Apply what you have learned.</p></div></a>
-<a class="topic-card" href="/c-programming-viva-questions"><div><h3>Viva Questions</h3><p>Check your understanding.</p></div></a></div></section>
-<section class="section container"><h2>FAQ</h2>
-<details><summary>How do I study this C programming topic?</summary><p>Learn the definition and syntax, type a working example, test it, then solve a similar problem without copying.</p></details>
-<details><summary>Should I memorize C programs?</summary><p>Focus on understanding the logic and common syntax patterns. You should be able to adapt a program to a new problem.</p></details>
-</section></main><footer class="site-footer">
-<div class="container">
-  <h2>C Programming Hub</h2>
-  <p>Free C programming tutorials, notes, examples, practical questions and projects for beginners and college students.</p>
-  <p><a href="/c-programming-tutorial">C Programming Tutorial</a> · <a href="/c-programming-practical-questions">Practical Questions</a> · <a href="/c-programming-viva-questions">Viva Questions</a></p>
-  <p>© 2026 C Programming Hub · <a href="https://luswa-portfolio.vercel.app" rel="author">Luswa</a></p>
+</header>
+<main id="main-content">
+<header class="hero"><div class="hero-content"><span class="eyebrow">C PROGRAMMING NOTES</span>
+<h1>C Functions</h1><p class="hero-subtitle">Break programs into reusable pieces with parameters, return values and recursion.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="/c-programming-practical-questions">Practice Questions</a><a class="btn btn-secondary" href="/c-compiler" target="_blank" rel="noopener">Online C Compiler</a></div></div></header>
+<section class="section container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/c-programming-tutorial">Tutorial</a> / C Functions</nav>
+<div class="lesson-intro"><p>A function is a named block of code that does one job. Functions make programs shorter, easier to test and easier to read. You have already used functions such as <code>printf()</code> and <code>main()</code>; here you will write your own.</p>
+<p>A function has a <strong>return type</strong>, a <strong>name</strong>, a list of <strong>parameters</strong> and a <strong>body</strong>. Declare it (the prototype) before <code>main()</code> so the compiler knows about it.</p><ul class="lesson-toc" aria-label="On this page"><li><a href="#s1">A function with parameters and a return value</a></li><li><a href="#s2">A function that returns nothing (void)</a></li><li><a href="#s3">Practical example: area of a circle</a></li><li><a href="#s4">Pass by value</a></li><li><a href="#s5">Recursion</a></li></ul></div>
+<div class="lesson-list"><article class="program-card lesson-card" id="s1"><h3>1. A function with parameters and a return value</h3><p>The prototype <code>int add(int a, int b);</code> promises the compiler that the function exists. The definition below <code>main()</code> contains the actual code.</p><pre><code>#include &lt;stdio.h&gt;
+
+int add(int a, int b);
+
+int main(void) {
+    int result = add(12, 8);
+    printf("12 + 8 = %d\n", result);
+    return 0;
+}
+
+int add(int a, int b) {
+    return a + b;
+}</code></pre><span class="output-label">Output</span><pre class="output-block" tabindex="0">12 + 8 = 20</pre><div class="card-actions"><button class="copy-btn" type="button">Copy Code</button><a class="try-btn" href="/c-compiler" target="_blank" rel="noopener">Run it online</a></div></article><article class="program-card lesson-card" id="s2"><h3>2. A function that returns nothing (void)</h3><p>Use <code>void</code> when a function only performs an action, such as printing a menu.</p><pre><code>#include &lt;stdio.h&gt;
+
+void printLine(int length, char symbol) {
+    for (int i = 0; i &lt; length; i++)
+        putchar(symbol);
+    putchar('\n');
+}
+
+int main(void) {
+    printLine(20, '=');
+    printf("   STUDENT REPORT\n");
+    printLine(20, '=');
+    return 0;
+}</code></pre><span class="output-label">Output</span><pre class="output-block" tabindex="0">====================
+   STUDENT REPORT
+====================</pre><div class="card-actions"><button class="copy-btn" type="button">Copy Code</button><a class="try-btn" href="/c-compiler" target="_blank" rel="noopener">Run it online</a></div></article><article class="program-card lesson-card" id="s3"><h3>3. Practical example: area of a circle</h3><p>Put one calculation in one function. The same function can then be reused anywhere in the program.</p><pre><code>#include &lt;stdio.h&gt;
+
+#define PI 3.14159
+
+double circleArea(double radius) {
+    return PI * radius * radius;
+}
+
+int main(void) {
+    double r = 5.0;
+    printf("Radius %.1f -&gt; area %.2f\n", r, circleArea(r));
+    printf("Radius 2.5 -&gt; area %.2f\n", circleArea(2.5));
+    return 0;
+}</code></pre><span class="output-label">Output</span><pre class="output-block" tabindex="0">Radius 5.0 -&gt; area 78.54
+Radius 2.5 -&gt; area 19.63</pre><div class="card-actions"><button class="copy-btn" type="button">Copy Code</button><a class="try-btn" href="/c-compiler" target="_blank" rel="noopener">Run it online</a></div></article><article class="program-card lesson-card" id="s4"><h3>4. Pass by value</h3><p>C copies arguments into the parameters. Changing the copy inside the function does not change the original variable. (To change the original you need pointers, covered on the Pointers page.)</p><pre><code>#include &lt;stdio.h&gt;
+
+void tryToChange(int x) {
+    x = 99;
+    printf("Inside function: x = %d\n", x);
+}
+
+int main(void) {
+    int x = 5;
+    tryToChange(x);
+    printf("Back in main:    x = %d\n", x);
+    return 0;
+}</code></pre><span class="output-label">Output</span><pre class="output-block" tabindex="0">Inside function: x = 99
+Back in main:    x = 5</pre><div class="card-actions"><button class="copy-btn" type="button">Copy Code</button><a class="try-btn" href="/c-compiler" target="_blank" rel="noopener">Run it online</a></div></article><article class="program-card lesson-card" id="s5"><h3>5. Recursion</h3><p>A recursive function calls itself. It needs a <strong>base case</strong> that stops the calls, otherwise it runs forever. Factorial is the classic example: <code>n! = n x (n-1)!</code> and <code>0! = 1</code>.</p><pre><code>#include &lt;stdio.h&gt;
+
+long factorial(int n) {
+    if (n &lt;= 1)
+        return 1;
+    return n * factorial(n - 1);
+}
+
+int fibonacci(int n) {
+    if (n &lt; 2)
+        return n;
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+int main(void) {
+    printf("5! = %ld\n", factorial(5));
+    printf("Fibonacci: ");
+    for (int i = 0; i &lt; 8; i++)
+        printf("%d ", fibonacci(i));
+    printf("\n");
+    return 0;
+}</code></pre><span class="output-label">Output</span><pre class="output-block" tabindex="0">5! = 120
+Fibonacci: 0 1 1 2 3 5 8 13 </pre><div class="card-actions"><button class="copy-btn" type="button">Copy Code</button><a class="try-btn" href="/c-compiler" target="_blank" rel="noopener">Run it online</a></div></article></div>
+<div class="lesson-columns">
+<div class="lesson-panel warn"><h2>Common mistakes</h2><ul><li>Calling a function before declaring it, which gives a warning or error.</li><li>Forgetting <code>return</code> in a function that should return a value.</li><li>Expecting a function to change the caller's variable when passing by value.</li><li>Recursion with no base case, which crashes with a stack overflow.</li><li>Using a prototype that does not match the definition (different parameter types).</li></ul></div>
+<div class="lesson-panel practice"><h2>Practice exercises</h2><ol><li>Write <code>isPrime(int n)</code> and use it to print primes up to 100.</li><li>Write <code>max(a, b, c)</code> that returns the largest of three numbers.</li><li>Write a recursive function to compute the sum of digits.</li><li>Write <code>power(base, exp)</code> without using <code>pow()</code>.</li><li>Write a function that converts Celsius to Fahrenheit and use it in a table.</li></ol></div>
 </div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a class="prev" href="/c-programming-strings"><small>← Previous</small>Strings</a><a class="next" href="/c-programming-pointers"><small>Next →</small>Pointers</a></nav>
+</section>
+<section class="section container faq"><h2>Frequently asked questions</h2><details><summary>Why do I need a function prototype?</summary><p>It tells the compiler the function's name, return type and parameters before it is used, so it can check your calls.</p></details><details><summary>Can a function return more than one value?</summary><p>Not directly. Return one value, or use pointers or a structure to send back several.</p></details><details><summary>What is the difference between a parameter and an argument?</summary><p>A parameter is the variable in the function definition. An argument is the actual value you pass when calling it.</p></details></section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h2>C Programming Hub</h2>
+        <p>Free C programming notes, tested examples, practical questions and projects for Diploma and Certificate ICT students. By Clinton Wafula Luswa, Nairobi, Kenya.</p>
+      </div>
+      <div>
+        <h3>Topics</h3>
+        <ul><li><a href="/c-programming-basics">C Basics</a></li><li><a href="/c-programming-control-structures">Control Structures</a></li><li><a href="/c-programming-arrays">Arrays</a></li><li><a href="/c-programming-strings">Strings</a></li><li><a href="/c-programming-functions">Functions</a></li><li><a href="/c-programming-pointers">Pointers</a></li><li><a href="/c-programming-structures">Structures &amp; Unions</a></li><li><a href="/c-file-handling">File Handling</a></li></ul>
+      </div>
+      <div>
+        <h3>Study</h3>
+        <ul>
+          <li><a href="/c-programming-tutorial">C Programming Tutorial</a></li>
+          <li><a href="/c-programming-practical-questions">Practical Questions</a></li>
+          <li><a href="/c-programming-viva-questions">Viva Questions</a></li>
+          <li><a href="/c-programming-projects">Projects</a></li>
+          <li><a href="/c-compiler" target="_blank" rel="noopener">Online C Compiler</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy-policy">Privacy Policy</a></li>
+          <li><a href="https://wa.me/254748032315" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">© 2026 Clinton Wafula Luswa. All rights reserved.</p>
+  </div>
 </footer>
-<script src="/script.js" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://c-programming-hub-mu.vercel.app/c-programming-functions#webpage","url":"https://c-programming-hub-mu.vercel.app/c-programming-functions","name":"Functions in C – Parameters, Return Values & Recursion | C Programming Hub","description":"Learn functions in C, including declarations, definitions, parameters, return values, scope, call by value and recursion with examples.","isPartOf":{"@id":"https://c-programming-hub-mu.vercel.app/#website"},"inLanguage":"en","breadcrumb":{"@id":"https://c-programming-hub-mu.vercel.app/c-programming-functions#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://c-programming-hub-mu.vercel.app/c-programming-functions#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://c-programming-hub-mu.vercel.app/"},{"@type":"ListItem","position":2,"name":"C Functions","item":"https://c-programming-hub-mu.vercel.app/c-programming-functions"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I study this C programming topic?","acceptedAnswer":{"@type":"Answer","text":"Learn the definition and syntax, type a working example, test it, then solve a similar problem without copying."}},{"@type":"Question","name":"Should I memorize C programs?","acceptedAnswer":{"@type":"Answer","text":"Focus on understanding the logic and common syntax patterns. You should be able to adapt a program to a new problem."}}]}]}</script>
-</body></html>
+<script src="/script.js" defer></script>
+</body>
+</html>

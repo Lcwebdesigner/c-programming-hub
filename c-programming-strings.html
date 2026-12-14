@@ -3,69 +3,194 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Strings in C – Character Arrays, Functions & Examples</title>
+<title>Strings in C – Character Arrays, Functions &amp; Examples</title>
 <meta name="description" content="Learn strings in C using character arrays and functions such as strlen, strcpy, strcat and strcmp, with examples and practice.">
-<meta name="author" content="Luswa">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#111827">
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="author" content="Clinton Wafula Luswa">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a192f">
 <link rel="canonical" href="https://c-programming-hub-mu.vercel.app/c-programming-strings">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="C Programming Hub">
-<meta property="og:title" content="Strings in C – Character Arrays, Functions & Examples">
+<meta property="og:title" content="Strings in C – Character Arrays, Functions &amp; Examples">
 <meta property="og:description" content="Learn strings in C using character arrays and functions such as strlen, strcpy, strcat and strcmp, with examples and practice.">
 <meta property="og:url" content="https://c-programming-hub-mu.vercel.app/c-programming-strings">
-<meta property="og:image" content="https://c-programming-hub-mu.vercel.app/logo.png">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Strings in C – Character Arrays, Functions & Examples">
+<meta property="og:image" content="https://c-programming-hub-mu.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Strings in C – Character Arrays, Functions &amp; Examples">
 <meta name="twitter:description" content="Learn strings in C using character arrays and functions such as strlen, strcpy, strcat and strcmp, with examples and practice.">
-<meta name="twitter:image" content="https://c-programming-hub-mu.vercel.app/logo.png">
-<link rel="icon" href="/logo.png" type="image/png">
+<meta name="twitter:image" content="https://c-programming-hub-mu.vercel.app/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://c-programming-hub-mu.vercel.app/c-programming-strings#webpage","url":"https://c-programming-hub-mu.vercel.app/c-programming-strings","name":"Strings in C – Character Arrays, Functions & Examples | C Programming Hub","description":"Learn strings in C using character arrays and functions such as strlen, strcpy, strcat and strcmp, with examples and practice.","isPartOf":{"@id":"https://c-programming-hub-mu.vercel.app/#website"},"inLanguage":"en","breadcrumb":{"@id":"https://c-programming-hub-mu.vercel.app/c-programming-strings#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://c-programming-hub-mu.vercel.app/c-programming-strings#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://c-programming-hub-mu.vercel.app/"},{"@type":"ListItem","position":2,"name":"C Strings","item":"https://c-programming-hub-mu.vercel.app/c-programming-strings"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the null character?","acceptedAnswer":{"@type":"Answer","text":"'\\0' is a character with value 0 that marks the end of a string. All string functions look for it."}},{"@type":"Question","name":"What is the difference between char s[] and char *s?","acceptedAnswer":{"@type":"Answer","text":"char s[] = \"Hi\" creates an array you can modify. char *s = \"Hi\" points to a string literal that you must not modify."}},{"@type":"Question","name":"Why is strcat dangerous?","acceptedAnswer":{"@type":"Answer","text":"It does not check the size of the destination array. Make sure the destination has room for both strings plus the terminator, or use strncat()."}}]}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<nav class="navbar">
+<header class="navbar">
   <div class="nav-inner">
     <a class="brand" href="/" aria-label="C Programming Hub home">
-      <span class="brand-code">&lt;/&gt;</span>
-      <span class="logo"><img src="/logo.png" alt="C Programming Hub logo" width="48" height="48"><span>C Programming Hub</span></span>
+      <img src="/logo-96.png" alt="C Programming Hub logo" width="40" height="40">
+      <span class="brand-text"><strong>C Programming Hub</strong><small>Free C notes &amp; examples</small></span>
     </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">☰</button>
-    <div class="nav-links" id="navLinks">
-      <a href="/">Home</a><a href="/c-programming-tutorial">Tutorial</a>
-      <a href="/c-programming-basics">Basics</a><a href="/c-programming-control-structures">Control</a>
-      <a href="/c-programming-arrays">Arrays</a><a href="/c-programming-functions">Functions</a>
-      <a href="/c-programming-projects">Projects</a><a href="/c-programming-viva-questions">Viva</a>
-    </div>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/c-programming-tutorial">Tutorial</a>
+      <div class="nav-dropdown"><button class="dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">Topics</button><div class="dropdown-menu"><a href="/c-programming-basics">C Basics</a><a href="/c-programming-control-structures">Control Structures</a><a href="/c-programming-arrays">Arrays</a><a href="/c-programming-strings" aria-current="page">Strings</a><a href="/c-programming-functions">Functions</a><a href="/c-programming-pointers">Pointers</a><a href="/c-programming-structures">Structures &amp; Unions</a><a href="/c-file-handling">File Handling</a></div></div>
+      <div class="nav-dropdown"><button class="dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">Practice</button><div class="dropdown-menu"><a href="/c-programming-practical-questions">Practical Questions</a><a href="/c-programming-viva-questions">Viva Questions</a><a href="/c-compiler" target="_blank" rel="noopener">Online C Compiler</a></div></div>
+      <a href="/c-programming-projects">Projects</a>
+      <a href="/about">About</a>
+      <a class="nav-cta" href="/contact">Contact</a>
+    </nav>
   </div>
-</nav>
-<main id="main-content"><header class="hero"><div class="hero-content"><span class="eyebrow">C PROGRAMMING NOTES</span>
-<h1>C Strings</h1><p class="hero-subtitle">Work with character arrays, string input, string length and common string operations.</p>
-<div class="hero-actions"><a class="btn btn-primary" href="/">← C Programming Hub</a><a class="btn btn-secondary" href="/c-programming-practical-questions">Practice Questions</a></div></div></header>
-<section class="section container"><div class="section-heading"><div><span class="section-label">TOPIC ROADMAP</span><h2>What You Will Learn</h2></div></div><div class="course-grid"><article class="topic-card"><span class="topic-number">01</span><div><h3>Character Arrays</h3><p>Understand the concept, syntax, example and common mistakes. Then write your own version.</p></div></article><article class="topic-card"><span class="topic-number">02</span><div><h3>fgets()</h3><p>Understand the concept, syntax, example and common mistakes. Then write your own version.</p></div></article><article class="topic-card"><span class="topic-number">03</span><div><h3>strlen()</h3><p>Understand the concept, syntax, example and common mistakes. Then write your own version.</p></div></article><article class="topic-card"><span class="topic-number">04</span><div><h3>strcpy()</h3><p>Understand the concept, syntax, example and common mistakes. Then write your own version.</p></div></article><article class="topic-card"><span class="topic-number">05</span><div><h3>strcat()</h3><p>Understand the concept, syntax, example and common mistakes. Then write your own version.</p></div></article><article class="topic-card"><span class="topic-number">06</span><div><h3>strcmp()</h3><p>Understand the concept, syntax, example and common mistakes. Then write your own version.</p></div></article><article class="topic-card"><span class="topic-number">07</span><div><h3>String Searching</h3><p>Understand the concept, syntax, example and common mistakes. Then write your own version.</p></div></article><article class="topic-card"><span class="topic-number">08</span><div><h3>String Practice</h3><p>Understand the concept, syntax, example and common mistakes. Then write your own version.</p></div></article></div></section>
-<section class="section container"><div class="course-intro">
-<h2>Study Notes</h2>
-<p>Start with the definition and purpose of the concept. Learn the basic syntax, identify the role of each part of a program, then compile a small example and experiment with different inputs.</p>
-<h3>Good programming habits</h3>
-<ul><li>Use meaningful variable and function names.</li><li>Indent code consistently.</li><li>Compile frequently so errors are easier to locate.</li><li>Test normal, boundary and unexpected inputs.</li><li>Write comments where they explain intent rather than obvious syntax.</li></ul>
-<h3>Practice method</h3>
-<p>After reading this topic, close the notes and reproduce a small program from memory. Change one requirement, test the result and explain why the output changes.</p>
-</div></section>
-<section class="section container"><div class="section-heading"><div><span class="section-label">RELATED LEARNING</span><h2>Continue Learning</h2></div></div>
-<div class="course-grid"><a class="topic-card" href="/c-programming-tutorial"><div><h3>Complete C Programming Tutorial</h3><p>Follow the full learning path.</p></div></a>
-<a class="topic-card" href="/c-programming-practical-questions"><div><h3>Practical Questions</h3><p>Apply what you have learned.</p></div></a>
-<a class="topic-card" href="/c-programming-viva-questions"><div><h3>Viva Questions</h3><p>Check your understanding.</p></div></a></div></section>
-<section class="section container"><h2>FAQ</h2>
-<details><summary>How do I study this C programming topic?</summary><p>Learn the definition and syntax, type a working example, test it, then solve a similar problem without copying.</p></details>
-<details><summary>Should I memorize C programs?</summary><p>Focus on understanding the logic and common syntax patterns. You should be able to adapt a program to a new problem.</p></details>
-</section></main><footer class="site-footer">
-<div class="container">
-  <h2>C Programming Hub</h2>
-  <p>Free C programming tutorials, notes, examples, practical questions and projects for beginners and college students.</p>
-  <p><a href="/c-programming-tutorial">C Programming Tutorial</a> · <a href="/c-programming-practical-questions">Practical Questions</a> · <a href="/c-programming-viva-questions">Viva Questions</a></p>
-  <p>© 2026 C Programming Hub · <a href="https://luswa-portfolio.vercel.app" rel="author">Luswa</a></p>
+</header>
+<main id="main-content">
+<header class="hero"><div class="hero-content"><span class="eyebrow">C PROGRAMMING NOTES</span>
+<h1>C Strings</h1><p class="hero-subtitle">Work with text using character arrays and the functions in string.h.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="/c-programming-practical-questions">Practice Questions</a><a class="btn btn-secondary" href="/c-compiler" target="_blank" rel="noopener">Online C Compiler</a></div></div></header>
+<section class="section container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/c-programming-tutorial">Tutorial</a> / C Strings</nav>
+<div class="lesson-intro"><p>C has no separate string type. A string is an array of characters that ends with the special character <code>'\0'</code> (the null terminator). The word <code>"Hello"</code> uses 6 bytes: five letters plus the terminator. Always make the array big enough to hold the terminator.</p><ul class="lesson-toc" aria-label="On this page"><li><a href="#s1">Declaring and printing strings</a></li><li><a href="#s2">Reading strings safely</a></li><li><a href="#s3">Common string functions</a></li><li><a href="#s4">Processing a string character by character</a></li><li><a href="#s5">Palindrome check</a></li></ul></div>
+<div class="lesson-list"><article class="program-card lesson-card" id="s1"><h3>1. Declaring and printing strings</h3><p>Use <code>%s</code> to print a string. <code>strlen()</code> from <code>string.h</code> counts the characters before the terminator.</p><pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    char name[20] = "Wanjiru";
+
+    printf("Name: %s\n", name);
+    printf("Length: %zu\n", strlen(name));
+    printf("First letter: %c\n", name[0]);
+    return 0;
+}</code></pre><span class="output-label">Output</span><pre class="output-block" tabindex="0">Name: Wanjiru
+Length: 7
+First letter: W</pre><div class="card-actions"><button class="copy-btn" type="button">Copy Code</button><a class="try-btn" href="/c-compiler" target="_blank" rel="noopener">Run it online</a></div></article><article class="program-card lesson-card" id="s2"><h3>2. Reading strings safely</h3><p><code>scanf("%s")</code> stops at the first space. To read a full line with spaces use <code>fgets()</code>, which also protects against overflowing the array. It keeps the newline character, so remove it afterwards.</p><pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    char fullName[50];
+
+    printf("Enter your full name: ");
+    fgets(fullName, sizeof(fullName), stdin);
+    fullName[strcspn(fullName, "\n")] = '\0';
+
+    printf("Hello, %s!\n", fullName);
+    printf("Your name has %zu characters.\n", strlen(fullName));
+    return 0;
+}</code></pre><span class="output-label">Sample run</span><pre class="output-block" tabindex="0">Enter your full name: Mary Akinyi
+Hello, Mary Akinyi!
+Your name has 11 characters.</pre><div class="card-actions"><button class="copy-btn" type="button">Copy Code</button><a class="try-btn" href="/c-compiler" target="_blank" rel="noopener">Run it online</a></div></article><article class="program-card lesson-card" id="s3"><h3>3. Common string functions</h3><p>Never compare strings with <code>==</code>; that compares addresses. Use <code>strcmp()</code>, which returns 0 when the strings are equal.</p><pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    char a[30] = "Hello";
+    char b[30] = "World";
+    char copy[30];
+
+    strcpy(copy, a);
+    printf("Copied : %s\n", copy);
+
+    strcat(a, " ");
+    strcat(a, b);
+    printf("Joined : %s\n", a);
+
+    if (strcmp("apple", "apple") == 0)
+        printf("strcmp: strings are equal\n");
+    if (strcmp("apple", "banana") &lt; 0)
+        printf("strcmp: apple comes before banana\n");
+    return 0;
+}</code></pre><span class="output-label">Output</span><pre class="output-block" tabindex="0">Copied : Hello
+Joined : Hello World
+strcmp: strings are equal
+strcmp: apple comes before banana</pre><div class="card-actions"><button class="copy-btn" type="button">Copy Code</button><a class="try-btn" href="/c-compiler" target="_blank" rel="noopener">Run it online</a></div></article><article class="program-card lesson-card" id="s4"><h3>4. Processing a string character by character</h3><p>Loop until you reach <code>'\0'</code>. This program counts vowels and then reverses the string in place.</p><pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;ctype.h&gt;
+
+int main(void) {
+    char text[] = "Programming";
+    int vowels = 0;
+
+    for (int i = 0; text[i] != '\0'; i++) {
+        char c = tolower(text[i]);
+        if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u')
+            vowels++;
+    }
+    printf("Vowels in \"%s\": %d\n", text, vowels);
+
+    int len = strlen(text);
+    for (int i = 0; i &lt; len / 2; i++) {
+        char t = text[i];
+        text[i] = text[len - 1 - i];
+        text[len - 1 - i] = t;
+    }
+    printf("Reversed: %s\n", text);
+    return 0;
+}</code></pre><span class="output-label">Output</span><pre class="output-block" tabindex="0">Vowels in "Programming": 3
+Reversed: gnimmargorP</pre><div class="card-actions"><button class="copy-btn" type="button">Copy Code</button><a class="try-btn" href="/c-compiler" target="_blank" rel="noopener">Run it online</a></div></article><article class="program-card lesson-card" id="s5"><h3>5. Palindrome check</h3><p>A palindrome reads the same forwards and backwards. Compare the first and last characters, then move inward.</p><pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    char word[] = "level";
+    int left = 0, right = strlen(word) - 1, isPalindrome = 1;
+
+    while (left &lt; right) {
+        if (word[left] != word[right]) {
+            isPalindrome = 0;
+            break;
+        }
+        left++;
+        right--;
+    }
+
+    printf("\"%s\" is %sa palindrome\n", word, isPalindrome ? "" : "not ");
+    return 0;
+}</code></pre><span class="output-label">Output</span><pre class="output-block" tabindex="0">"level" is a palindrome</pre><div class="card-actions"><button class="copy-btn" type="button">Copy Code</button><a class="try-btn" href="/c-compiler" target="_blank" rel="noopener">Run it online</a></div></article></div>
+<div class="lesson-columns">
+<div class="lesson-panel warn"><h2>Common mistakes</h2><ul><li>Forgetting room for the <code>'\0'</code> terminator.</li><li>Comparing strings with <code>==</code> instead of <code>strcmp()</code>.</li><li>Using <code>strcpy()</code> or <code>scanf("%s")</code> into an array that is too small (buffer overflow).</li><li>Using <code>gets()</code>, which is unsafe and removed from modern C. Use <code>fgets()</code>.</li><li>Forgetting that <code>fgets()</code> keeps the newline at the end of the text.</li></ul></div>
+<div class="lesson-panel practice"><h2>Practice exercises</h2><ol><li>Count the words in a sentence.</li><li>Convert a string to uppercase without using <code>toupper()</code> on the whole string.</li><li>Check whether two strings are anagrams.</li><li>Remove all spaces from a string.</li><li>Find the most frequent character in a string.</li></ol></div>
 </div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a class="prev" href="/c-programming-arrays"><small>← Previous</small>Arrays</a><a class="next" href="/c-programming-functions"><small>Next →</small>Functions</a></nav>
+</section>
+<section class="section container faq"><h2>Frequently asked questions</h2><details><summary>What is the null character?</summary><p><code>'\0'</code> is a character with value 0 that marks the end of a string. All string functions look for it.</p></details><details><summary>What is the difference between char s[] and char *s?</summary><p><code>char s[] = "Hi"</code> creates an array you can modify. <code>char *s = "Hi"</code> points to a string literal that you must not modify.</p></details><details><summary>Why is strcat dangerous?</summary><p>It does not check the size of the destination array. Make sure the destination has room for both strings plus the terminator, or use <code>strncat()</code>.</p></details></section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h2>C Programming Hub</h2>
+        <p>Free C programming notes, tested examples, practical questions and projects for Diploma and Certificate ICT students. By Clinton Wafula Luswa, Nairobi, Kenya.</p>
+      </div>
+      <div>
+        <h3>Topics</h3>
+        <ul><li><a href="/c-programming-basics">C Basics</a></li><li><a href="/c-programming-control-structures">Control Structures</a></li><li><a href="/c-programming-arrays">Arrays</a></li><li><a href="/c-programming-strings">Strings</a></li><li><a href="/c-programming-functions">Functions</a></li><li><a href="/c-programming-pointers">Pointers</a></li><li><a href="/c-programming-structures">Structures &amp; Unions</a></li><li><a href="/c-file-handling">File Handling</a></li></ul>
+      </div>
+      <div>
+        <h3>Study</h3>
+        <ul>
+          <li><a href="/c-programming-tutorial">C Programming Tutorial</a></li>
+          <li><a href="/c-programming-practical-questions">Practical Questions</a></li>
+          <li><a href="/c-programming-viva-questions">Viva Questions</a></li>
+          <li><a href="/c-programming-projects">Projects</a></li>
+          <li><a href="/c-compiler" target="_blank" rel="noopener">Online C Compiler</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy-policy">Privacy Policy</a></li>
+          <li><a href="https://wa.me/254748032315" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">© 2026 Clinton Wafula Luswa. All rights reserved.</p>
+  </div>
 </footer>
-<script src="/script.js" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://c-programming-hub-mu.vercel.app/c-programming-strings#webpage","url":"https://c-programming-hub-mu.vercel.app/c-programming-strings","name":"Strings in C – Character Arrays, Functions & Examples | C Programming Hub","description":"Learn strings in C using character arrays and standard functions such as strlen, strcpy, strcat and strcmp, with examples and practice.","isPartOf":{"@id":"https://c-programming-hub-mu.vercel.app/#website"},"inLanguage":"en","breadcrumb":{"@id":"https://c-programming-hub-mu.vercel.app/c-programming-strings#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://c-programming-hub-mu.vercel.app/c-programming-strings#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://c-programming-hub-mu.vercel.app/"},{"@type":"ListItem","position":2,"name":"C Strings","item":"https://c-programming-hub-mu.vercel.app/c-programming-strings"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I study this C programming topic?","acceptedAnswer":{"@type":"Answer","text":"Learn the definition and syntax, type a working example, test it, then solve a similar problem without copying."}},{"@type":"Question","name":"Should I memorize C programs?","acceptedAnswer":{"@type":"Answer","text":"Focus on understanding the logic and common syntax patterns. You should be able to adapt a program to a new problem."}}]}]}</script>
-</body></html>
+<script src="/script.js" defer></script>
+</body>
+</html>

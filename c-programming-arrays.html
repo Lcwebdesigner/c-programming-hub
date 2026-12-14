@@ -3,69 +3,201 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arrays in C – 1D, 2D Arrays, Examples & Practice</title>
+<title>Arrays in C – 1D, 2D Arrays, Examples &amp; Practice</title>
 <meta name="description" content="Learn one-dimensional and two-dimensional arrays in C, including declaration, initialization, input, output and practical examples.">
-<meta name="author" content="Luswa">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#111827">
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="author" content="Clinton Wafula Luswa">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a192f">
 <link rel="canonical" href="https://c-programming-hub-mu.vercel.app/c-programming-arrays">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="C Programming Hub">
-<meta property="og:title" content="Arrays in C – 1D, 2D Arrays, Examples & Practice">
+<meta property="og:title" content="Arrays in C – 1D, 2D Arrays, Examples &amp; Practice">
 <meta property="og:description" content="Learn one-dimensional and two-dimensional arrays in C, including declaration, initialization, input, output and practical examples.">
 <meta property="og:url" content="https://c-programming-hub-mu.vercel.app/c-programming-arrays">
-<meta property="og:image" content="https://c-programming-hub-mu.vercel.app/logo.png">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Arrays in C – 1D, 2D Arrays, Examples & Practice">
+<meta property="og:image" content="https://c-programming-hub-mu.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arrays in C – 1D, 2D Arrays, Examples &amp; Practice">
 <meta name="twitter:description" content="Learn one-dimensional and two-dimensional arrays in C, including declaration, initialization, input, output and practical examples.">
-<meta name="twitter:image" content="https://c-programming-hub-mu.vercel.app/logo.png">
-<link rel="icon" href="/logo.png" type="image/png">
+<meta name="twitter:image" content="https://c-programming-hub-mu.vercel.app/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://c-programming-hub-mu.vercel.app/c-programming-arrays#webpage","url":"https://c-programming-hub-mu.vercel.app/c-programming-arrays","name":"Arrays in C – 1D, 2D Arrays, Examples & Practice | C Programming Hub","description":"Learn one-dimensional and two-dimensional arrays in C, including declaration, initialization, input, output and practical examples.","isPartOf":{"@id":"https://c-programming-hub-mu.vercel.app/#website"},"inLanguage":"en","breadcrumb":{"@id":"https://c-programming-hub-mu.vercel.app/c-programming-arrays#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://c-programming-hub-mu.vercel.app/c-programming-arrays#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://c-programming-hub-mu.vercel.app/"},{"@type":"ListItem","position":2,"name":"C Arrays","item":"https://c-programming-hub-mu.vercel.app/c-programming-arrays"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I change the size of an array while the program runs?","acceptedAnswer":{"@type":"Answer","text":"A normal array has a fixed size. For a size decided at run time you need dynamic memory with malloc()."}},{"@type":"Question","name":"What happens if I read arr[10] in an array of 5?","acceptedAnswer":{"@type":"Answer","text":"It is undefined behaviour. The program might print garbage, crash, or appear to work. Always keep indexes in range."}},{"@type":"Question","name":"How do I find the number of elements in an array?","acceptedAnswer":{"@type":"Answer","text":"Use sizeof(arr) / sizeof(arr[0]). It works only where the array is declared, not inside a function that received it."}}]}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<nav class="navbar">
+<header class="navbar">
   <div class="nav-inner">
     <a class="brand" href="/" aria-label="C Programming Hub home">
-      <span class="brand-code">&lt;/&gt;</span>
-      <span class="logo"><img src="/logo.png" alt="C Programming Hub logo" width="48" height="48"><span>C Programming Hub</span></span>
+      <img src="/logo-96.png" alt="C Programming Hub logo" width="40" height="40">
+      <span class="brand-text"><strong>C Programming Hub</strong><small>Free C notes &amp; examples</small></span>
     </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">☰</button>
-    <div class="nav-links" id="navLinks">
-      <a href="/">Home</a><a href="/c-programming-tutorial">Tutorial</a>
-      <a href="/c-programming-basics">Basics</a><a href="/c-programming-control-structures">Control</a>
-      <a href="/c-programming-arrays">Arrays</a><a href="/c-programming-functions">Functions</a>
-      <a href="/c-programming-projects">Projects</a><a href="/c-programming-viva-questions">Viva</a>
-    </div>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/c-programming-tutorial">Tutorial</a>
+      <div class="nav-dropdown"><button class="dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">Topics</button><div class="dropdown-menu"><a href="/c-programming-basics">C Basics</a><a href="/c-programming-control-structures">Control Structures</a><a href="/c-programming-arrays" aria-current="page">Arrays</a><a href="/c-programming-strings">Strings</a><a href="/c-programming-functions">Functions</a><a href="/c-programming-pointers">Pointers</a><a href="/c-programming-structures">Structures &amp; Unions</a><a href="/c-file-handling">File Handling</a></div></div>
+      <div class="nav-dropdown"><button class="dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">Practice</button><div class="dropdown-menu"><a href="/c-programming-practical-questions">Practical Questions</a><a href="/c-programming-viva-questions">Viva Questions</a><a href="/c-compiler" target="_blank" rel="noopener">Online C Compiler</a></div></div>
+      <a href="/c-programming-projects">Projects</a>
+      <a href="/about">About</a>
+      <a class="nav-cta" href="/contact">Contact</a>
+    </nav>
   </div>
-</nav>
-<main id="main-content"><header class="hero"><div class="hero-content"><span class="eyebrow">C PROGRAMMING NOTES</span>
-<h1>C Arrays</h1><p class="hero-subtitle">Store and process collections of values with one-dimensional and two-dimensional arrays.</p>
-<div class="hero-actions"><a class="btn btn-primary" href="/">← C Programming Hub</a><a class="btn btn-secondary" href="/c-programming-practical-questions">Practice Questions</a></div></div></header>
-<section class="section container"><div class="section-heading"><div><span class="section-label">TOPIC ROADMAP</span><h2>What You Will Learn</h2></div></div><div class="course-grid"><article class="topic-card"><span class="topic-number">01</span><div><h3>1D Arrays</h3><p>Understand the concept, syntax, example and common mistakes. Then write your own version.</p></div></article><article class="topic-card"><span class="topic-number">02</span><div><h3>Array Input and Output</h3><p>Understand the concept, syntax, example and common mistakes. Then write your own version.</p></div></article><article class="topic-card"><span class="topic-number">03</span><div><h3>Searching Arrays</h3><p>Understand the concept, syntax, example and common mistakes. Then write your own version.</p></div></article><article class="topic-card"><span class="topic-number">04</span><div><h3>Sorting Arrays</h3><p>Understand the concept, syntax, example and common mistakes. Then write your own version.</p></div></article><article class="topic-card"><span class="topic-number">05</span><div><h3>2D Arrays</h3><p>Understand the concept, syntax, example and common mistakes. Then write your own version.</p></div></article><article class="topic-card"><span class="topic-number">06</span><div><h3>Matrix Addition</h3><p>Understand the concept, syntax, example and common mistakes. Then write your own version.</p></div></article><article class="topic-card"><span class="topic-number">07</span><div><h3>Passing Arrays to Functions</h3><p>Understand the concept, syntax, example and common mistakes. Then write your own version.</p></div></article></div></section>
-<section class="section container"><div class="course-intro">
-<h2>Study Notes</h2>
-<p>Start with the definition and purpose of the concept. Learn the basic syntax, identify the role of each part of a program, then compile a small example and experiment with different inputs.</p>
-<h3>Good programming habits</h3>
-<ul><li>Use meaningful variable and function names.</li><li>Indent code consistently.</li><li>Compile frequently so errors are easier to locate.</li><li>Test normal, boundary and unexpected inputs.</li><li>Write comments where they explain intent rather than obvious syntax.</li></ul>
-<h3>Practice method</h3>
-<p>After reading this topic, close the notes and reproduce a small program from memory. Change one requirement, test the result and explain why the output changes.</p>
-</div></section>
-<section class="section container"><div class="section-heading"><div><span class="section-label">RELATED LEARNING</span><h2>Continue Learning</h2></div></div>
-<div class="course-grid"><a class="topic-card" href="/c-programming-tutorial"><div><h3>Complete C Programming Tutorial</h3><p>Follow the full learning path.</p></div></a>
-<a class="topic-card" href="/c-programming-practical-questions"><div><h3>Practical Questions</h3><p>Apply what you have learned.</p></div></a>
-<a class="topic-card" href="/c-programming-viva-questions"><div><h3>Viva Questions</h3><p>Check your understanding.</p></div></a></div></section>
-<section class="section container"><h2>FAQ</h2>
-<details><summary>How do I study this C programming topic?</summary><p>Learn the definition and syntax, type a working example, test it, then solve a similar problem without copying.</p></details>
-<details><summary>Should I memorize C programs?</summary><p>Focus on understanding the logic and common syntax patterns. You should be able to adapt a program to a new problem.</p></details>
-</section></main><footer class="site-footer">
-<div class="container">
-  <h2>C Programming Hub</h2>
-  <p>Free C programming tutorials, notes, examples, practical questions and projects for beginners and college students.</p>
-  <p><a href="/c-programming-tutorial">C Programming Tutorial</a> · <a href="/c-programming-practical-questions">Practical Questions</a> · <a href="/c-programming-viva-questions">Viva Questions</a></p>
-  <p>© 2026 C Programming Hub · <a href="https://luswa-portfolio.vercel.app" rel="author">Luswa</a></p>
+</header>
+<main id="main-content">
+<header class="hero"><div class="hero-content"><span class="eyebrow">C PROGRAMMING NOTES</span>
+<h1>C Arrays</h1><p class="hero-subtitle">Store many values under one name, then search, sort and process them with loops.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="/c-programming-practical-questions">Practice Questions</a><a class="btn btn-secondary" href="/c-compiler" target="_blank" rel="noopener">Online C Compiler</a></div></div></header>
+<section class="section container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/c-programming-tutorial">Tutorial</a> / C Arrays</nav>
+<div class="lesson-intro"><p>An array holds several values of the same type in consecutive memory. Instead of declaring <code>mark1</code>, <code>mark2</code> and <code>mark3</code>, you declare <code>int marks[3]</code> and reach each value by its index. Indexes start at <strong>0</strong>, so an array of 5 elements has indexes 0 to 4.</p><ul class="lesson-toc" aria-label="On this page"><li><a href="#s1">One-dimensional arrays</a></li><li><a href="#s2">Reading values into an array</a></li><li><a href="#s3">Linear search</a></li><li><a href="#s4">Bubble sort</a></li><li><a href="#s5">Two-dimensional arrays</a></li></ul></div>
+<div class="lesson-list"><article class="program-card lesson-card" id="s1"><h3>1. One-dimensional arrays</h3><p>Declare the size, fill the array in a loop, then process it. This program finds the sum, average and largest value.</p><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int marks[5] = {67, 82, 45, 91, 73};
+    int sum = 0, max = marks[0];
+
+    for (int i = 0; i &lt; 5; i++) {
+        sum += marks[i];
+        if (marks[i] &gt; max) max = marks[i];
+    }
+
+    printf("Sum     = %d\n", sum);
+    printf("Average = %.2f\n", sum / 5.0);
+    printf("Highest = %d\n", max);
+    return 0;
+}</code></pre><span class="output-label">Output</span><pre class="output-block" tabindex="0">Sum     = 358
+Average = 71.60
+Highest = 91</pre><div class="card-actions"><button class="copy-btn" type="button">Copy Code</button><a class="try-btn" href="/c-compiler" target="_blank" rel="noopener">Run it online</a></div></article><article class="program-card lesson-card" id="s2"><h3>2. Reading values into an array</h3><p>Use <code>scanf()</code> inside a loop and remember the <code>&amp;</code> before <code>arr[i]</code>. Here the program also prints the array in reverse.</p><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int n, arr[10];
+
+    printf("How many numbers (max 10)? ");
+    scanf("%d", &amp;n);
+
+    for (int i = 0; i &lt; n; i++) {
+        printf("Enter number %d: ", i + 1);
+        scanf("%d", &amp;arr[i]);
+    }
+
+    printf("Reversed: ");
+    for (int i = n - 1; i &gt;= 0; i--)
+        printf("%d ", arr[i]);
+    printf("\n");
+    return 0;
+}</code></pre><span class="output-label">Sample run</span><pre class="output-block" tabindex="0">How many numbers (max 10)? 4
+Enter number 1: 10
+Enter number 2: 20
+Enter number 3: 30
+Enter number 4: 40
+Reversed: 40 30 20 10 </pre><div class="card-actions"><button class="copy-btn" type="button">Copy Code</button><a class="try-btn" href="/c-compiler" target="_blank" rel="noopener">Run it online</a></div></article><article class="program-card lesson-card" id="s3"><h3>3. Linear search</h3><p>Linear search checks each element in turn until it finds the target or reaches the end. It works on any array, sorted or not.</p><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int data[] = {14, 3, 27, 9, 52, 8};
+    int n = sizeof(data) / sizeof(data[0]);
+    int target = 9, found = -1;
+
+    for (int i = 0; i &lt; n; i++) {
+        if (data[i] == target) {
+            found = i;
+            break;
+        }
+    }
+
+    if (found &gt;= 0)
+        printf("%d found at index %d\n", target, found);
+    else
+        printf("%d not found\n", target);
+    return 0;
+}</code></pre><span class="output-label">Output</span><pre class="output-block" tabindex="0">9 found at index 3</pre><div class="card-actions"><button class="copy-btn" type="button">Copy Code</button><a class="try-btn" href="/c-compiler" target="_blank" rel="noopener">Run it online</a></div></article><article class="program-card lesson-card" id="s4"><h3>4. Bubble sort</h3><p>Bubble sort compares neighbouring elements and swaps them when they are in the wrong order. After each pass the largest remaining value settles at the end.</p><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int a[] = {64, 25, 12, 22, 11};
+    int n = 5;
+
+    for (int pass = 0; pass &lt; n - 1; pass++) {
+        for (int j = 0; j &lt; n - 1 - pass; j++) {
+            if (a[j] &gt; a[j + 1]) {
+                int temp = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = temp;
+            }
+        }
+    }
+
+    printf("Sorted: ");
+    for (int i = 0; i &lt; n; i++) printf("%d ", a[i]);
+    printf("\n");
+    return 0;
+}</code></pre><span class="output-label">Output</span><pre class="output-block" tabindex="0">Sorted: 11 12 22 25 64 </pre><div class="card-actions"><button class="copy-btn" type="button">Copy Code</button><a class="try-btn" href="/c-compiler" target="_blank" rel="noopener">Run it online</a></div></article><article class="program-card lesson-card" id="s5"><h3>5. Two-dimensional arrays</h3><p>A 2D array is a table with rows and columns, so you need two indexes and usually two nested loops. This program adds two matrices.</p><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int A[2][3] = {{1, 2, 3}, {4, 5, 6}};
+    int B[2][3] = {{7, 8, 9}, {1, 2, 3}};
+    int C[2][3];
+
+    for (int r = 0; r &lt; 2; r++)
+        for (int c = 0; c &lt; 3; c++)
+            C[r][c] = A[r][c] + B[r][c];
+
+    printf("A + B =\n");
+    for (int r = 0; r &lt; 2; r++) {
+        for (int c = 0; c &lt; 3; c++)
+            printf("%3d", C[r][c]);
+        printf("\n");
+    }
+    return 0;
+}</code></pre><span class="output-label">Output</span><pre class="output-block" tabindex="0">A + B =
+  8 10 12
+  5  7  9</pre><div class="card-actions"><button class="copy-btn" type="button">Copy Code</button><a class="try-btn" href="/c-compiler" target="_blank" rel="noopener">Run it online</a></div></article></div>
+<div class="lesson-columns">
+<div class="lesson-panel warn"><h2>Common mistakes</h2><ul><li>Using index <code>n</code> in an array of size <code>n</code>; the last valid index is <code>n - 1</code>.</li><li>Reading past the end of an array. C does not warn you; the program may crash or give wrong results.</li><li>Forgetting <code>&amp;</code> in <code>scanf("%d", &amp;arr[i])</code>.</li><li>Using a variable size without checking it fits the declared array.</li><li>Trying to copy an array with <code>b = a;</code>. Copy it element by element instead.</li></ul></div>
+<div class="lesson-panel practice"><h2>Practice exercises</h2><ol><li>Find the smallest and second-largest element of an array.</li><li>Count how many even and odd numbers an array contains.</li><li>Remove duplicate values from a sorted array.</li><li>Find the transpose of a 3x3 matrix.</li><li>Multiply two 2x2 matrices.</li></ol></div>
 </div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a class="prev" href="/c-programming-control-structures"><small>← Previous</small>Control Structures</a><a class="next" href="/c-programming-strings"><small>Next →</small>Strings</a></nav>
+</section>
+<section class="section container faq"><h2>Frequently asked questions</h2><details><summary>Can I change the size of an array while the program runs?</summary><p>A normal array has a fixed size. For a size decided at run time you need dynamic memory with <code>malloc()</code>.</p></details><details><summary>What happens if I read arr[10] in an array of 5?</summary><p>It is undefined behaviour. The program might print garbage, crash, or appear to work. Always keep indexes in range.</p></details><details><summary>How do I find the number of elements in an array?</summary><p>Use <code>sizeof(arr) / sizeof(arr[0])</code>. It works only where the array is declared, not inside a function that received it.</p></details></section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h2>C Programming Hub</h2>
+        <p>Free C programming notes, tested examples, practical questions and projects for Diploma and Certificate ICT students. By Clinton Wafula Luswa, Nairobi, Kenya.</p>
+      </div>
+      <div>
+        <h3>Topics</h3>
+        <ul><li><a href="/c-programming-basics">C Basics</a></li><li><a href="/c-programming-control-structures">Control Structures</a></li><li><a href="/c-programming-arrays">Arrays</a></li><li><a href="/c-programming-strings">Strings</a></li><li><a href="/c-programming-functions">Functions</a></li><li><a href="/c-programming-pointers">Pointers</a></li><li><a href="/c-programming-structures">Structures &amp; Unions</a></li><li><a href="/c-file-handling">File Handling</a></li></ul>
+      </div>
+      <div>
+        <h3>Study</h3>
+        <ul>
+          <li><a href="/c-programming-tutorial">C Programming Tutorial</a></li>
+          <li><a href="/c-programming-practical-questions">Practical Questions</a></li>
+          <li><a href="/c-programming-viva-questions">Viva Questions</a></li>
+          <li><a href="/c-programming-projects">Projects</a></li>
+          <li><a href="/c-compiler" target="_blank" rel="noopener">Online C Compiler</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy-policy">Privacy Policy</a></li>
+          <li><a href="https://wa.me/254748032315" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">© 2026 Clinton Wafula Luswa. All rights reserved.</p>
+  </div>
 </footer>
-<script src="/script.js" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://c-programming-hub-mu.vercel.app/c-programming-arrays#webpage","url":"https://c-programming-hub-mu.vercel.app/c-programming-arrays","name":"Arrays in C – 1D, 2D Arrays, Examples & Practice | C Programming Hub","description":"Learn one-dimensional and two-dimensional arrays in C, including declaration, initialization, input, output, processing and practical examples.","isPartOf":{"@id":"https://c-programming-hub-mu.vercel.app/#website"},"inLanguage":"en","breadcrumb":{"@id":"https://c-programming-hub-mu.vercel.app/c-programming-arrays#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://c-programming-hub-mu.vercel.app/c-programming-arrays#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://c-programming-hub-mu.vercel.app/"},{"@type":"ListItem","position":2,"name":"C Arrays","item":"https://c-programming-hub-mu.vercel.app/c-programming-arrays"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I study this C programming topic?","acceptedAnswer":{"@type":"Answer","text":"Learn the definition and syntax, type a working example, test it, then solve a similar problem without copying."}},{"@type":"Question","name":"Should I memorize C programs?","acceptedAnswer":{"@type":"Answer","text":"Focus on understanding the logic and common syntax patterns. You should be able to adapt a program to a new problem."}}]}]}</script>
-</body></html>
+<script src="/script.js" defer></script>
+</body>
+</html>

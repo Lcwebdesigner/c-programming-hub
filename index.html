@@ -26,9 +26,11 @@
 <meta name="twitter:description" content="Learn C from zero to Mini Project in 8 weeks. KNEC notes for Diploma &amp; Certificate ICT students.">
 <meta name="twitter:image" content="https://c-programming-hub-mu.vercel.app/og-image.png">
 
-<link rel="icon" href="/logo-96.png" type="image/png">
-<link rel="apple-touch-icon" href="/logo-192.png">
-<link rel="preload" as="image" href="/images/clinton-placeholder.svg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/style.css">
 
 <script type="application/ld+json">
@@ -99,6 +101,8 @@
       <a href="/">Home</a>
       <a href="/#course">Course</a>
       <a href="/#notes">Notes</a>
+      <a href="/c-programming-tutorial">Tutorial</a>
+      <div class="nav-dropdown"><button class="dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">Topics</button><div class="dropdown-menu"><a href="/c-programming-basics">C Basics</a><a href="/c-programming-control-structures">Control Structures</a><a href="/c-programming-arrays">Arrays</a><a href="/c-programming-strings">Strings</a><a href="/c-programming-functions">Functions</a><a href="/c-programming-pointers">Pointers</a><a href="/c-programming-structures">Structures &amp; Unions</a><a href="/c-file-handling">File Handling</a></div></div>
       <a href="/#knec">KNEC Revision</a>
       <a href="/#videos">Videos</a>
       <a class="nav-cta" href="/#contact">Hire Me</a>
@@ -122,8 +126,8 @@
       </div>
     </div>
     <div class="hero-photo">
-      <!-- REPLACE: put your photo at /images/clinton.jpg (portrait, ~800x933) and change the src below -->
-      <img src="/images/clinton-placeholder.svg" alt="Clinton Wafula Luswa, C Programming Tutor and ICT Trainer in Nairobi" width="480" height="560" fetchpriority="high">
+      <!-- PHOTO: upload your portrait as /images/clinton.jpg (about 800x933). Until it exists the placeholder is shown automatically. -->
+      <img src="/images/clinton.jpg" onerror="this.onerror=null;this.src='/images/clinton-placeholder.svg'" alt="Clinton Wafula Luswa, C Programming Tutor and ICT Trainer in Nairobi" width="480" height="560" fetchpriority="high">
       <div class="code-chip" aria-hidden="true"><b>printf</b>(<i>"Hello, Kenya!"</i>);</div>
     </div>
   </div>
@@ -144,8 +148,8 @@
 <section class="section" id="about" aria-labelledby="about-title">
   <div class="container about-grid">
     <div class="about-photo">
-      <!-- REPLACE with your second photo (e.g. teaching a class): /images/clinton-teaching.jpg -->
-      <img src="/images/clinton-placeholder.svg" alt="Clinton Luswa teaching C programming to ICT students" width="480" height="560" loading="lazy">
+      <!-- PHOTO: upload a second photo (e.g. teaching a class) as /images/clinton-teaching.jpg. Placeholder shows until then. -->
+      <img src="/images/clinton-teaching.jpg" onerror="this.onerror=null;this.src='/images/clinton-placeholder.svg'" alt="Clinton Luswa teaching C programming to ICT students" width="480" height="560" loading="lazy">
     </div>
     <div class="about-text">
       <span class="section-label">About Me</span>
@@ -263,7 +267,7 @@
       <a class="topic-card" href="/c-programming-pointers"><span class="topic-number">06</span><div><h3>Pointers</h3><p>Memory addresses, dereferencing, pointers with arrays and functions.</p></div></a>
       <a class="topic-card" href="/c-programming-structures"><span class="topic-number">07</span><div><h3>Structures &amp; Unions</h3><p>Custom record types for student, payroll, library and other data.</p></div></a>
       <a class="topic-card" href="/c-file-handling"><span class="topic-number">08</span><div><h3>File Handling</h3><p>Read and write persistent data using C file streams.</p></div></a>
-      <a class="topic-card" href="/c-compiler"><span class="topic-number">▶</span><div><h3>Online C Compiler</h3><p>Write, compile and run C programs in your browser, no install needed.</p></div></a>
+      <a class="topic-card" href="/c-compiler" target="_blank" rel="noopener"><span class="topic-number">▶</span><div><h3>Online C Compiler</h3><p>Write, compile and run C programs in your browser, no install needed (opens Programiz).</p></div></a>
     </div>
     <div class="notes-cta">
       <a class="btn btn-blue" href="/c-programming-tutorial">Start the Full C Tutorial</a>
@@ -587,7 +591,10 @@ int main(void) {
           <li><a href="/c-programming-tutorial">C Programming Tutorial</a></li>
           <li><a href="/c-programming-practical-questions">Practical Questions</a></li>
           <li><a href="/c-programming-viva-questions">Viva Questions</a></li>
-          <li><a href="/c-compiler">Online C Compiler</a></li>
+          <li><a href="/c-programming-projects">Projects</a></li>
+          <li><a href="/c-compiler" target="_blank" rel="noopener">Online C Compiler</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/privacy-policy">Privacy Policy</a></li>
         </ul>
       </div>
       <div>

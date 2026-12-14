@@ -147,9 +147,13 @@ You will find:
 
 # 🌐 Website
 
-The C Programming Hub website is hosted for free using **GitHub Pages**.
+The C Programming Hub website is a static site hosted for free on **Vercel**.
 
-**Website:** Visit https://lcwebdesigner.github.io/c-programming-hub/
+**Website:** https://c-programming-hub-mu.vercel.app
+
+The **Online C Compiler** link (`/c-compiler`) redirects to the Programiz online compiler.
+
+**Photos:** upload your portrait as `images/clinton.jpg` and a second photo as `images/clinton-teaching.jpg`. Until they exist, the placeholder image is shown.
 
 # 🎯 Our Goal
 
